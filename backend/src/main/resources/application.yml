@@ -1,0 +1,19 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ai-debate-backend
+  mvc:
+    async:
+      # SSE 스트림이 길게 유지될 수 있으므로 비동기 요청 타임아웃을 넉넉히 둔다.
+      request-timeout: 600000
+
+# 토론/실행 시뮬레이션 속도 조정용 (밀리초). 프론트 데모 체감 속도를 좌우한다.
+debate:
+  turn-delay-ms: 900      # 발언 사이 대기 (AI가 "생각하는" 연출)
+  worker-tick-ms: 450     # 워커 진행 상태 업데이트 주기
+
+logging:
+  level:
+    com.aidebate: INFO

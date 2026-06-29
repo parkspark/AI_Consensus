@@ -1,0 +1,16 @@
+# 기본: 텍스트 파일 줄바꿈 자동 정규화 (저장소에는 LF로 저장)
+* text=auto eol=lf
+
+# Windows 배치/CMD 스크립트는 CRLF 유지
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Maven 래퍼(셸 스크립트)는 반드시 LF — mac/Linux에서 clone 후 바로 실행되도록
+mvnw text eol=lf
+
+# 바이너리 취급 (줄바꿈 변환 금지)
+*.png binary
+*.jpg binary
+*.jar binary
+*.zip binary
+*.ico binary
